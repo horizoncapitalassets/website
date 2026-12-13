@@ -16,7 +16,7 @@ index.html        # Main page markup — all landing sections live here
 privacy.html      # Privacy Policy page (linked from the footer)
 css/styles.css    # All styles — BEM classes, CSS custom properties
 js/main.js        # Intentionally minimal — one comment, no logic
-assets/           # Images: hero-bg.jpg, og-image.jpg, logo (2.png), favicon-32x32.png, etc.
+assets/           # Images: hero-bg*.webp/.jpg, og-image.jpg, logo.png, favicon-32x32.png; fonts/ (self-hosted Inter)
 favicon.ico, apple-touch-icon.png   # Site icons (root, by convention)
 .github/workflows/deploy.yml        # Tag-triggered GitHub Pages deploy
 ```
@@ -68,10 +68,14 @@ Always reference these variables; do not introduce new color values without upda
 - Use `clamp(min, preferred, max)` for fluid sizing across breakpoints
 
 ## SEO & Accessibility
-- Do not remove or alter the JSON-LD `<script type="application/ld+json">` block
+- Keep the JSON-LD `<script type="application/ld+json">` block (type `Organization`); keep it accurate (name, address, phone, email) when business details change
 - Do not remove canonical, OG, or Twitter meta tags
 - Keep `robots.txt` and `sitemap.xml` accurate if URLs change
 - Images used for content must have descriptive `alt` text
+
+## Security
+- No third-party requests: fonts are self-hosted in `assets/fonts/` (Inter, SIL OFL; keep `OFL.txt`), no external scripts or styles
+- `index.html` and `privacy.html` carry a `Content-Security-Policy` meta tag that allows only same-origin resources; if a new external resource is ever needed, update the policy deliberately and update the Privacy Policy
 
 ## Performance
 - Prefer appropriately sized images — avoid serving large images for small display sizes

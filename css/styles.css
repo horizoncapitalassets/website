@@ -1,3 +1,19 @@
+/* ── FONTS (self-hosted Inter, variable weight) ───────────── */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin-italic.woff2') format('woff2');
+}
+
 /* ── DESIGN TOKENS ────────────────────────────────────────── */
 :root {
   --color-primary:    #2A7A7B;
@@ -15,6 +31,7 @@
   --font: 'Inter', system-ui, sans-serif;
 
   --header-h: 80px;
+  --logo-h: 56px;
   --transition: 0.25s ease;
 }
 
@@ -60,7 +77,6 @@ a  { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-inline: 48px;
 }
 
 .header__nav {
@@ -78,17 +94,15 @@ a  { color: inherit; text-decoration: none; }
   color: var(--color-primary);
 }
 
-/* Logo sizing — constrained to header height, no overflow */
+/* Logo — tightly cropped image, sized by height */
 .header__logo {
-  display: block;
+  display: flex;
+  align-items: center;
   height: var(--header-h);
-  overflow: hidden;
 }
 .header__logo-img {
-  width: 280px;
-  height: var(--header-h);
-  object-fit: cover;
-  object-position: center;
+  width: auto;
+  height: var(--logo-h);
 }
 
 /* ── HERO ─────────────────────────────────────────────────── */
@@ -105,12 +119,27 @@ a  { color: inherit; text-decoration: none; }
 .hero__bg {
   position: absolute;
   inset: 0;
-  background-image: url('../assets/hero-bg.jpg');
+  background-image: url('../assets/hero-bg-1280.jpg');
+  background-image: image-set(
+    url('../assets/hero-bg-1280.webp') type('image/webp'),
+    url('../assets/hero-bg-1280.jpg') type('image/jpeg')
+  );
   background-size: cover;
   background-position: center;
   filter: grayscale(100%);
   /* Fallback if no image: dark teal */
   background-color: #1f4e4f;
+}
+
+/* Larger hero image on wider screens */
+@media (min-width: 861px) {
+  .hero__bg {
+    background-image: url('../assets/hero-bg.jpg');
+    background-image: image-set(
+      url('../assets/hero-bg.webp') type('image/webp'),
+      url('../assets/hero-bg.jpg') type('image/jpeg')
+    );
+  }
 }
 
 /* Gradient overlay for text legibility */
@@ -384,19 +413,9 @@ a  { color: inherit; text-decoration: none; }
 
 /* ── LEGAL PAGE (mobile first) ────────────────────────────── */
 .legal-header {
+  height: var(--header-h);
   background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
-}
-.legal-header__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: var(--header-h);
-}
-.legal-header__logo {
-  display: block;
-  height: var(--header-h);
-  overflow: hidden;
 }
 .legal-header__back {
   font-size: 0.85rem;
@@ -457,10 +476,6 @@ a  { color: inherit; text-decoration: none; }
 
   .header__inner {
     justify-content: flex-start;
-    padding-inline: 0;
-  }
-  .header__logo {
-    margin-left: -12px;
   }
   .header__nav {
     display: none;

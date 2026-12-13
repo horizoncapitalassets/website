@@ -3,14 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Security: content security policy (GitHub Pages cannot set headers) and referrer policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="Horizon Capital Real Estate — Property investment and management in Cleveland, Ohio. Eyes on the Horizon, Capital Built to Last." />
-  <title>Horizon Capital Real Estate</title>
+  <title>Horizon Capital Real Estate | Cleveland, OH Real Estate Investment</title>
 
   <!-- Canonical -->
   <link rel="canonical" href="https://www.horizoncapitalassets.com/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Horizon Capital Real Estate" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://www.horizoncapitalassets.com/" />
   <meta property="og:title" content="Horizon Capital Real Estate" />
   <meta property="og:description" content="Property investment and management in Cleveland, Ohio. Eyes on the Horizon, Capital Built to Last." />
@@ -18,20 +24,22 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="Horizon Capital Real Estate logo" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Horizon Capital Real Estate" />
   <meta name="twitter:description" content="Property investment and management in Cleveland, Ohio. Eyes on the Horizon, Capital Built to Last." />
   <meta name="twitter:image" content="https://www.horizoncapitalassets.com/assets/og-image.jpg" />
+  <meta name="twitter:image:alt" content="Horizon Capital Real Estate logo" />
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
+    "@type": "Organization",
     "name": "Horizon Capital Real Estate",
-    "alternateName": "Horizon Capital Real Estate LLC",
+    "legalName": "Horizon Capital Real Estate LLC",
     "description": "Real estate investment and property management firm focused on the Cleveland, Ohio metropolitan area.",
     "url": "https://www.horizoncapitalassets.com",
     "email": "contact@horizoncapitalassets.com",
@@ -60,9 +68,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#2A7A7B" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,700;1,300;1,700&display=swap" rel="stylesheet" />
+  <!-- Preload the critical font and the hero image for the current screen size -->
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/hero-bg-1280.webp" as="image" type="image/webp" media="(max-width: 860px)" />
+  <link rel="preload" href="assets/hero-bg.webp" as="image" type="image/webp" media="(min-width: 861px)" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -72,9 +81,9 @@
     <!-- ── HERO (header overlaid inside) ─────────────────────── -->
     <div class="hero-wrapper">
       <header class="header" id="header">
-        <div class="header__inner">
+        <div class="header__inner container">
           <a href="#" class="header__logo" aria-label="Horizon Capital Real Estate">
-            <img src="assets/2.png" alt="Horizon Capital Real Estate" class="header__logo-img" />
+            <img src="assets/logo.png" alt="Horizon Capital Real Estate" class="header__logo-img" width="210" height="56" />
           </a>
           <nav class="header__nav" aria-label="Main navigation">
             <a href="#about">About</a>
@@ -114,7 +123,7 @@
           <div class="about__rule" aria-hidden="true"></div>
         </div>
         <div class="about__body">
-          <h2 class="about__title">Our Strategy and Vision</h2>
+          <h2 class="about__title">Real Estate Investment in Cleveland, Ohio</h2>
           <p>
             Our strategy is centered on <strong>long term value creation</strong>, with a focus on <strong>maximizing returns</strong> through consistent execution.
           </p>
