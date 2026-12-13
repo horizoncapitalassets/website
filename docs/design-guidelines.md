@@ -76,7 +76,7 @@ This folder is documentation only. It is not copied into the deployed site.
 ## Components
 
 - **Section label + rule:** small uppercase label above a 40px by 2px rule. Teal on white, light teal on dark. The contact rule is gold.
-- **Hero:** full-height grayscale photo with a dark gradient, white headline (light and bold italic), light-teal subtitle.
+- **Hero:** grayscale photo, one screen tall minus `--hero-peek` (140px) so the About section shows below it and signals scrolling; dark gradient, white headline (light and bold italic), light-teal subtitle.
 - **Contact item:** 44px circular icon (teal outline, light-teal stroke) beside a gold uppercase label and a white value. Links turn gold on hover.
 - **Footer:** centered wordmark, disclaimer, Privacy Policy link, copyright, version.
 - Hover and focus changes use `--transition` (0.25s ease). Respect the 4.5:1 contrast rule in every state.
