@@ -84,6 +84,7 @@ This folder is documentation only. It is not copied into the deployed site.
 ## Accessibility and motion
 
 - Reduced motion: the scroll arrow bounce, smooth scrolling and transitions are switched off for visitors who ask for it (`prefers-reduced-motion`). Any new animation must be covered by that rule.
+- Header links are teal (5.0:1 on white), semibold, with a light-teal underline that turns deep teal on hover and keyboard focus, so they read as clickable.
 - Header on phones shows the logo and a teal **Contact** link; **About** appears from 861px up.
 - Hero uses `100svh` (with `100vh` fallback) so it does not jump on iOS Safari.
 - The 404 page (`404.html`) reuses the legal page layout; keep it `noindex`.
