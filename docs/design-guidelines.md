@@ -81,6 +81,13 @@ This folder is documentation only. It is not copied into the deployed site.
 - **Footer:** centered wordmark, disclaimer, Privacy Policy link, copyright, version.
 - Hover and focus changes use `--transition` (0.25s ease). Respect the 4.5:1 contrast rule in every state.
 
+## Accessibility and motion
+
+- Reduced motion: the scroll arrow bounce, smooth scrolling and transitions are switched off for visitors who ask for it (`prefers-reduced-motion`). Any new animation must be covered by that rule.
+- Header on phones shows the logo and a teal **Contact** link; **About** appears from 861px up.
+- Hero uses `100svh` (with `100vh` fallback) so it does not jump on iOS Safari.
+- The 404 page (`404.html`) reuses the legal page layout; keep it `noindex`.
+
 ## Imagery
 
 - Photos: WebP with JPEG fallback, two sizes (1280px for phones, 1920px for desktop). Keep each under about 200 KB.

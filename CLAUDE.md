@@ -14,6 +14,8 @@ Already configured in `.claude/launch.json`. No compilation or bundling required
 ```
 index.html        # Main page markup — all landing sections live here
 privacy.html      # Privacy Policy page (linked from the footer)
+404.html          # Branded not-found page (GitHub Pages serves it automatically)
+.well-known/security.txt   # Security contact; renew the Expires date every year (currently 2027-12-13)
 css/styles.css    # All styles — BEM classes, CSS custom properties
 js/main.js        # Intentionally minimal — one comment, no logic
 assets/           # Images: hero-bg*.webp/.jpg, og-image.jpg, logo.png, favicon-32x32.png; fonts/ (self-hosted Inter)
@@ -75,6 +77,8 @@ The full palette (including `--color-primary-dark`, `--color-primary-tint`, `--c
 - Do not remove canonical, OG, or Twitter meta tags
 - Keep `robots.txt` and `sitemap.xml` accurate if URLs change
 - Images used for content must have descriptive `alt` text
+- Respect `prefers-reduced-motion` (no looping animation, no smooth scroll); keep text contrast at WCAG AA or better
+- Phones keep a visible Contact link in the header (the About link is desktop only)
 
 ## Security
 - No third-party requests: fonts are self-hosted in `assets/fonts/` (Inter, SIL OFL; keep `OFL.txt`), no external scripts or styles
@@ -123,7 +127,7 @@ Production deploys only when a version tag is pushed. Merging to `main` does NOT
 - Release: tag `main` with a semantic version and push it, e.g. `git tag v1.1.0 && git push origin v1.1.0`
   (or create a Release with a new `v*` tag in the GitHub UI).
 - `.github/workflows/deploy.yml` copies only the public files into `_site/`, stamps the tag into
-  `<span data-site-version>dev</span>` (shown in the footer), and deploys to GitHub Pages.
+  `<span data-site-version>dev</span>` and the current year into `<span data-site-year>` (both in the footer), and deploys to GitHub Pages.
 - When adding a new public file or folder, add it to the copy step in the workflow.
 - GitHub Pages source must be set to "GitHub Actions", and the `github-pages` environment must allow `v*` tags.
 
