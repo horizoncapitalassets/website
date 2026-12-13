@@ -38,12 +38,6 @@ jobs:
           sed -i "s|data-site-version>dev<|data-site-version>${VERSION}<|g" _site/*.html
           grep -q "data-site-version>${VERSION}<" _site/index.html
 
-      - name: Stamp current year into footers
-        run: |
-          YEAR=$(date -u +%Y)
-          sed -i "s|data-site-year>[0-9]\{4\}<|data-site-year>${YEAR}<|g" _site/*.html
-          grep -q "data-site-year>${YEAR}<" _site/index.html
-
       - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v5

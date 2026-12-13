@@ -17,7 +17,7 @@ privacy.html      # Privacy Policy page (linked from the footer)
 404.html          # Branded not-found page (GitHub Pages serves it automatically)
 .well-known/security.txt   # Security contact; renew the Expires date every year (currently 2027-12-13)
 css/styles.css    # All styles — BEM classes, CSS custom properties
-js/main.js        # Intentionally minimal — one comment, no logic
+js/main.js        # Intentionally minimal — only sets the footer year
 assets/           # Images: hero-bg*.webp/.jpg, og-image.jpg, logo.png, favicon-32x32.png; fonts/ (self-hosted Inter)
 favicon.ico, apple-touch-icon.png   # Site icons (root, by convention)
 .github/workflows/deploy.yml        # Tag-triggered GitHub Pages deploy
@@ -43,7 +43,7 @@ Follow `docs/design-guidelines.md` for any visual change, and update it when the
 - Use `clamp()` for fluid typography, not media-query font overrides
 
 ### JavaScript
-- Keep `main.js` minimal — the site requires almost no JS
+- Keep `main.js` minimal — the site requires almost no JS (today it only updates the footer year)
 - No npm packages, no bundlers, no frameworks
 - Smooth scroll is handled via CSS (`scroll-behavior: smooth`)
 
@@ -127,7 +127,7 @@ Production deploys only when a version tag is pushed. Merging to `main` does NOT
 - Release: tag `main` with a semantic version and push it, e.g. `git tag v1.1.0 && git push origin v1.1.0`
   (or create a Release with a new `v*` tag in the GitHub UI).
 - `.github/workflows/deploy.yml` copies only the public files into `_site/`, stamps the tag into
-  `<span data-site-version>dev</span>` and the current year into `<span data-site-year>` (both in the footer), and deploys to GitHub Pages.
+  `<span data-site-version>dev</span>` (shown in the footer), and deploys to GitHub Pages.
 - When adding a new public file or folder, add it to the copy step in the workflow.
 - GitHub Pages source must be set to "GitHub Actions", and the `github-pages` environment must allow `v*` tags.
 
