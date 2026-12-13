@@ -62,7 +62,7 @@ This folder is documentation only. It is not copied into the deployed site.
 - Fluid sizes with `clamp()`:
   - Hero headline: `clamp(2.8rem, 6vw, 5.5rem)` (smaller on mobile, see the 860px rule)
   - Section title: `clamp(1.6rem, 2.5vw, 2.2rem)`
-  - Body: `1rem`, line-height 1.8, max line length 760px
+  - Body: `clamp(1rem, 0.9rem + 0.35vw, 1.125rem)`, line-height 1.8. About text fills its column so its right edge lines up with the header nav; legal pages cap text at 720px but start at the container's left edge, like the logo
 - Small labels: `0.7rem` to `0.72rem`, uppercase, letter-spacing `0.14em` to `0.18em`.
 
 ## Layout and spacing
