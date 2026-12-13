@@ -1,0 +1,55 @@
+name: Deploy to GitHub Pages
+
+# Production deploys run only when a version tag (e.g. v1.2.0) is pushed.
+# Pushing to main does NOT deploy.
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tag
+        uses: actions/checkout@v7
+
+      - name: Assemble public site
+        run: |
+          mkdir _site
+          cp -R index.html privacy.html css js assets \
+                favicon.ico apple-touch-icon.png \
+                robots.txt sitemap.xml llms.txt CNAME _site/
+
+      - name: Stamp version into pages
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          sed -i "s|data-site-version>dev<|data-site-version>${VERSION}<|g" _site/*.html
+          grep -q "data-site-version>${VERSION}<" _site/index.html
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
