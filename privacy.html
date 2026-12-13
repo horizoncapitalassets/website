@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="Privacy Policy for the Horizon Capital Real Estate LLC website." />
   <title>Privacy Policy | Horizon Capital Real Estate</title>
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.horizoncapitalassets.com/privacy.html" />
 
   <!-- Icons -->
@@ -13,17 +16,15 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#2A7A7B" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,700;1,300;1,700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
 
   <header class="legal-header">
-    <div class="container legal-header__inner">
-      <a href="/" class="legal-header__logo" aria-label="Horizon Capital Real Estate home">
-        <img src="/assets/2.png" alt="Horizon Capital Real Estate" class="header__logo-img" />
+    <div class="header__inner container">
+      <a href="/" class="header__logo" aria-label="Horizon Capital Real Estate home">
+        <img src="/assets/logo.png" alt="Horizon Capital Real Estate" class="header__logo-img" width="210" height="56" />
       </a>
       <a href="/" class="legal-header__back">Home</a>
     </div>
@@ -43,7 +44,7 @@
         <h2 class="legal__heading">Information we collect</h2>
         <ul>
           <li><strong>Information you send us.</strong> If you email or call us, we receive the information you choose to share, such as your name, email address, phone number and the content of your message.</li>
-          <li><strong>Technical information.</strong> The Site is hosted by GitHub Pages, and its fonts are served by Google Fonts. When you load the Site, these providers may receive technical data such as your IP address, browser type and the time of your visit, as part of normal web hosting. Their own privacy policies apply to that data.</li>
+          <li><strong>Technical information.</strong> The Site is hosted by GitHub Pages. When you load the Site, GitHub may receive technical data such as your IP address, browser type and the time of your visit, as part of normal web hosting. GitHub's own privacy policy applies to that data.</li>
         </ul>
         <p>
           The Site does not use cookies, analytics, advertising trackers or contact forms.

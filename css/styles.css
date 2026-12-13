@@ -1,20 +1,44 @@
+/* ── FONTS (self-hosted Inter, variable weight) ───────────── */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin-italic.woff2') format('woff2');
+}
+
 /* ── DESIGN TOKENS ────────────────────────────────────────── */
 :root {
-  --color-primary:    #2A7A7B;
-  --color-secondary:  #7AAFB0;
+  --color-primary:       #2A7A7B;
+  --color-primary-dark:  #1F5A5C;
+  --color-primary-tint:  #EAF3F3;
+  --color-secondary:     #7AAFB0;
+  --color-accent:        #C9A55C;
   --color-bg:         #ffffff;
+  --color-white:      #ffffff;
+  --color-primary-glow: rgba(42,122,123,0.16);
   --color-dark:       #141414;
   --color-dark-2:     #1e1e1e;
   --color-text:       #1A1A1A;
   --color-text-muted: #6B6B6B;
 
   --color-border:  #e8eaea;
+  --color-on-dark-strong: rgba(255,255,255,0.92);
   --color-on-dark:       rgba(255,255,255,0.75);
   --color-on-dark-muted: rgba(255,255,255,0.6);
 
   --font: 'Inter', system-ui, sans-serif;
 
   --header-h: 80px;
+  --logo-h: 56px;
+  --hero-peek: 140px; /* how much of the next section shows below the hero */
   --transition: 0.25s ease;
 }
 
@@ -52,7 +76,7 @@ a  { color: inherit; text-decoration: none; }
   right: 0;
   z-index: 10;
   height: var(--header-h);
-  background: #ffffff;
+  background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
 }
 .header__inner {
@@ -60,7 +84,6 @@ a  { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-inline: 48px;
 }
 
 .header__nav {
@@ -78,24 +101,23 @@ a  { color: inherit; text-decoration: none; }
   color: var(--color-primary);
 }
 
-/* Logo sizing — constrained to header height, no overflow */
+/* Logo — tightly cropped image, sized by height */
 .header__logo {
-  display: block;
+  display: flex;
+  align-items: center;
   height: var(--header-h);
-  overflow: hidden;
 }
 .header__logo-img {
-  width: 280px;
-  height: var(--header-h);
-  object-fit: cover;
-  object-position: center;
+  width: auto;
+  height: var(--logo-h);
 }
 
 /* ── HERO ─────────────────────────────────────────────────── */
 .hero {
   position: relative;
-  height: 100vh;
-  min-height: 600px;
+  height: calc(100vh - var(--hero-peek));
+  height: calc(100svh - var(--hero-peek));
+  min-height: 480px;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -105,12 +127,27 @@ a  { color: inherit; text-decoration: none; }
 .hero__bg {
   position: absolute;
   inset: 0;
-  background-image: url('../assets/hero-bg.jpg');
+  background-image: url('../assets/hero-bg-1280.jpg');
+  background-image: image-set(
+    url('../assets/hero-bg-1280.webp') type('image/webp'),
+    url('../assets/hero-bg-1280.jpg') type('image/jpeg')
+  );
   background-size: cover;
   background-position: center;
   filter: grayscale(100%);
   /* Fallback if no image: dark teal */
-  background-color: #1f4e4f;
+  background-color: var(--color-primary-dark);
+}
+
+/* Larger hero image on wider screens */
+@media (min-width: 861px) {
+  .hero__bg {
+    background-image: url('../assets/hero-bg.jpg');
+    background-image: image-set(
+      url('../assets/hero-bg.webp') type('image/webp'),
+      url('../assets/hero-bg.jpg') type('image/jpeg')
+    );
+  }
 }
 
 /* Gradient overlay for text legibility */
@@ -151,7 +188,7 @@ a  { color: inherit; text-decoration: none; }
   font-size: clamp(2.8rem, 6vw, 5.5rem);
   line-height: 1.08;
   letter-spacing: -0.03em;
-  color: #ffffff;
+  color: var(--color-white);
 }
 .hero__line1 {
   font-weight: 300;
@@ -199,8 +236,8 @@ a  { color: inherit; text-decoration: none; }
 }
 .about__grid {
   display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 64px;
+  grid-template-columns: 120px 1fr;
+  gap: 40px;
   align-items: start;
 }
 .about__label-col {
@@ -240,11 +277,11 @@ a  { color: inherit; text-decoration: none; }
   font-weight: 300;
   color: var(--color-text-muted);
   line-height: 1.8;
-  max-width: 640px;
+  max-width: 760px;
 }
 .about__body strong {
   font-weight: 500;
-  color: #444444;
+  color: var(--color-primary-dark);
 }
 
 /* ── CONTACT ──────────────────────────────────────────────── */
@@ -272,13 +309,13 @@ a  { color: inherit; text-decoration: none; }
 .contact__rule {
   width: 40px;
   height: 2px;
-  background: var(--color-secondary);
+  background: var(--color-accent);
 }
 .contact__title {
   font-size: clamp(1.8rem, 3vw, 2.8rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--color-white);
   line-height: 1.1;
 }
 .contact__links {
@@ -289,30 +326,47 @@ a  { color: inherit; text-decoration: none; }
 }
 .contact__item {
   display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.contact__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-primary-glow);
+  color: var(--color-secondary);
+}
+.contact__item-body {
+  display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .contact__item-role {
   font-size: 0.72rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-on-dark-muted);
+  color: var(--color-accent);
 }
 .contact__email {
   font-size: clamp(0.95rem, 1.4vw, 1.15rem);
   font-weight: 400;
-  color: rgba(255,255,255,0.75);
+  color: var(--color-on-dark-strong);
   transition: color var(--transition);
 }
 .contact__email:hover {
-  color: var(--color-secondary);
+  color: var(--color-accent);
 }
 .contact__address {
   font-size: clamp(0.95rem, 1.4vw, 1.15rem);
   font-style: normal;
   line-height: 1.6;
-  color: var(--color-on-dark);
+  color: var(--color-on-dark-strong);
 }
 .contact__divider {
   width: 1px;
@@ -342,7 +396,7 @@ a  { color: inherit; text-decoration: none; }
 .footer__wordmark-main {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--color-white);
   letter-spacing: -0.01em;
 }
 .footer__wordmark-sub {
@@ -384,19 +438,9 @@ a  { color: inherit; text-decoration: none; }
 
 /* ── LEGAL PAGE (mobile first) ────────────────────────────── */
 .legal-header {
+  height: var(--header-h);
   background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
-}
-.legal-header__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: var(--header-h);
-}
-.legal-header__logo {
-  display: block;
-  height: var(--header-h);
-  overflow: hidden;
 }
 .legal-header__back {
   font-size: 0.85rem;
@@ -457,10 +501,6 @@ a  { color: inherit; text-decoration: none; }
 
   .header__inner {
     justify-content: flex-start;
-    padding-inline: 0;
-  }
-  .header__logo {
-    margin-left: -12px;
   }
   .header__nav {
     display: none;
