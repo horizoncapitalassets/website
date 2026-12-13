@@ -14,8 +14,10 @@ Already configured in `.claude/launch.json`. No compilation or bundling required
 ```
 index.html        # Main page markup — all landing sections live here
 privacy.html      # Privacy Policy page (linked from the footer)
+404.html          # Branded not-found page (GitHub Pages serves it automatically)
+.well-known/security.txt   # Security contact; renew the Expires date every year (currently 2027-12-13)
 css/styles.css    # All styles — BEM classes, CSS custom properties
-js/main.js        # Intentionally minimal — one comment, no logic
+js/main.js        # Intentionally minimal — only sets the footer year
 assets/           # Images: hero-bg*.webp/.jpg, og-image.jpg, logo.png, favicon-32x32.png; fonts/ (self-hosted Inter)
 favicon.ico, apple-touch-icon.png   # Site icons (root, by convention)
 .github/workflows/deploy.yml        # Tag-triggered GitHub Pages deploy
@@ -41,7 +43,7 @@ Follow `docs/design-guidelines.md` for any visual change, and update it when the
 - Use `clamp()` for fluid typography, not media-query font overrides
 
 ### JavaScript
-- Keep `main.js` minimal — the site requires almost no JS
+- Keep `main.js` minimal — the site requires almost no JS (today it only updates the footer year)
 - No npm packages, no bundlers, no frameworks
 - Smooth scroll is handled via CSS (`scroll-behavior: smooth`)
 
@@ -75,6 +77,8 @@ The full palette (including `--color-primary-dark`, `--color-primary-tint`, `--c
 - Do not remove canonical, OG, or Twitter meta tags
 - Keep `robots.txt` and `sitemap.xml` accurate if URLs change
 - Images used for content must have descriptive `alt` text
+- Respect `prefers-reduced-motion` (no looping animation, no smooth scroll); keep text contrast at WCAG AA or better
+- Phones keep a visible Contact link in the header (the About link is desktop only)
 
 ## Security
 - No third-party requests: fonts are self-hosted in `assets/fonts/` (Inter, SIL OFL; keep `OFL.txt`), no external scripts or styles

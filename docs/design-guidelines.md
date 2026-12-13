@@ -62,7 +62,7 @@ This folder is documentation only. It is not copied into the deployed site.
 - Fluid sizes with `clamp()`:
   - Hero headline: `clamp(2.8rem, 6vw, 5.5rem)` (smaller on mobile, see the 860px rule)
   - Section title: `clamp(1.6rem, 2.5vw, 2.2rem)`
-  - Body: `1rem`, line-height 1.8, max line length 760px
+  - Body: `clamp(1rem, 0.9rem + 0.35vw, 1.125rem)`, line-height 1.8. About text fills its column so its right edge lines up with the header nav; legal pages (privacy, 404) keep a centered 720px text column
 - Small labels: `0.7rem` to `0.72rem`, uppercase, letter-spacing `0.14em` to `0.18em`.
 
 ## Layout and spacing
@@ -80,6 +80,14 @@ This folder is documentation only. It is not copied into the deployed site.
 - **Contact item:** 44px circular icon (teal outline, light-teal stroke) beside a gold uppercase label and a white value. Links turn gold on hover.
 - **Footer:** centered wordmark, disclaimer, Privacy Policy link, copyright, version.
 - Hover and focus changes use `--transition` (0.25s ease). Respect the 4.5:1 contrast rule in every state.
+
+## Accessibility and motion
+
+- Reduced motion: the scroll arrow bounce, smooth scrolling and transitions are switched off for visitors who ask for it (`prefers-reduced-motion`). Any new animation must be covered by that rule.
+- Header links are teal (5.0:1 on white), semibold, with a light-teal underline that turns deep teal on hover and keyboard focus, so they read as clickable.
+- Header on phones shows the logo and a teal **Contact** link; **About** appears from 861px up.
+- Hero uses `100svh` (with `100vh` fallback) so it does not jump on iOS Safari.
+- The 404 page (`404.html`) reuses the legal page layout; keep it `noindex`.
 
 ## Imagery
 
