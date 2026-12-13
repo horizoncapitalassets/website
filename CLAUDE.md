@@ -12,10 +12,13 @@ Already configured in `.claude/launch.json`. No compilation or bundling required
 
 ## File Structure
 ```
-index.html        # Single-page markup — all sections live here
+index.html        # Main page markup — all landing sections live here
+privacy.html      # Privacy Policy page (linked from the footer)
 css/styles.css    # All styles — BEM classes, CSS custom properties
 js/main.js        # Intentionally minimal — one comment, no logic
-assets/           # Images: hero-bg.jpg, og-image.jpg, logo (2.png), etc.
+assets/           # Images: hero-bg.jpg, og-image.jpg, logo (2.png), favicon-32x32.png, etc.
+favicon.ico, apple-touch-icon.png   # Site icons (root, by convention)
+.github/workflows/deploy.yml        # Tag-triggered GitHub Pages deploy
 ```
 Do not create additional HTML pages, CSS files, or JS files unless explicitly asked.
 
@@ -109,5 +112,13 @@ Always reference these variables; do not introduce new color values without upda
 - No bullet lists, no "this commit", no over-explanation
 
 ## Deployment
-Pushing to `main` automatically deploys via GitHub Pages.
-The custom domain is set in the `CNAME` file — do not delete or modify it.
+Production deploys only when a version tag is pushed. Merging to `main` does NOT deploy.
+- Release: tag `main` with a semantic version and push it, e.g. `git tag v1.1.0 && git push origin v1.1.0`
+  (or create a Release with a new `v*` tag in the GitHub UI).
+- `.github/workflows/deploy.yml` copies only the public files into `_site/`, stamps the tag into
+  `<span data-site-version>dev</span>` (shown in the footer), and deploys to GitHub Pages.
+- When adding a new public file or folder, add it to the copy step in the workflow.
+- GitHub Pages source must be set to "GitHub Actions", and the `github-pages` environment must allow `v*` tags.
+
+The primary domain is `www.horizoncapitalassets.com` (set in `CNAME`). Use the www URL in canonical, OG,
+JSON-LD, sitemap, robots and llms.txt. Do not delete or modify `CNAME`.
