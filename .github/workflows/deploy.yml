@@ -21,8 +21,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out tag
+      - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # full history and tags, so the version can be worked out
 
       - name: Assemble public site
         run: |
@@ -32,9 +34,10 @@ jobs:
                 robots.txt sitemap.xml llms.txt CNAME _site/
 
       - name: Stamp version into pages
-        env:
-          VERSION: ${{ github.ref_name }}
         run: |
+          # On a tag run this is the tag (v1.0.0). On a manual run from a branch it is the
+          # latest tag plus how far the branch is past it (v1.0.0-3-gabc1234), or just the commit.
+          VERSION=$(git describe --tags --always)
           sed -i "s|data-site-version>dev<|data-site-version>${VERSION}<|g" _site/*.html
           grep -q "data-site-version>${VERSION}<" _site/index.html
 

@@ -126,7 +126,7 @@ The full palette (including `--color-primary-dark`, `--color-primary-tint`, `--c
 Production deploys only when a version tag is pushed. Merging to `main` does NOT deploy.
 - Release: tag `main` with a semantic version and push it, e.g. `git tag v1.1.0 && git push origin v1.1.0`
   (or create a Release with a new `v*` tag in the GitHub UI).
-- `.github/workflows/deploy.yml` copies only the public files into `_site/`, stamps the tag into
+- `.github/workflows/deploy.yml` copies only the public files into `_site/`, stamps the version (the tag, or the latest tag plus commits for a manual run) into
   `<span data-site-version>dev</span>` (shown in the footer), and deploys to GitHub Pages.
 - When adding a new public file or folder, add it to the copy step in the workflow.
 - GitHub Pages source must be set to "GitHub Actions", and the `github-pages` environment must allow `v*` tags.
