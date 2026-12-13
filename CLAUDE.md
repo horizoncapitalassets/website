@@ -19,8 +19,10 @@ js/main.js        # Intentionally minimal — one comment, no logic
 assets/           # Images: hero-bg*.webp/.jpg, og-image.jpg, logo.png, favicon-32x32.png; fonts/ (self-hosted Inter)
 favicon.ico, apple-touch-icon.png   # Site icons (root, by convention)
 .github/workflows/deploy.yml        # Tag-triggered GitHub Pages deploy
+docs/design-guidelines.md           # Colors, type, layout, components (not deployed)
 ```
 Do not create additional HTML pages, CSS files, or JS files unless explicitly asked.
+Follow `docs/design-guidelines.md` for any visual change, and update it when the palette or a design rule changes.
 
 ## Code Style
 
@@ -55,6 +57,7 @@ Do not create additional HTML pages, CSS files, or JS files unless explicitly as
 --font:               'Inter', system-ui, sans-serif
 ```
 Always reference these variables; do not introduce new color values without updating `:root`.
+The full palette (including `--color-primary-dark`, `--color-primary-tint`, `--color-accent`) and contrast rules are in `docs/design-guidelines.md`.
 
 ## Mobile-First Design
 - Always design and build for mobile first, then enhance for larger screens
